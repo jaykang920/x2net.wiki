@@ -24,7 +24,7 @@ class HelloWorld0
 }
 ```
 
-Yes, this is not so interesting. Though it's not very probable, let's say we are told that this application should support distribution across multiple threads, even across multiple processes in a client/server architecture. Of course, we think it's crazy, but we will see how we can meet the requirements with x2clr.
+Yes, this is not so interesting. Though it's not very probable, let's say we are told that this application should support distribution across multiple threads, even across multiple processes in a client/server architecture. Of course, we think it's crazy, but we will see how we can meet the requirements with x2net.
 
 ## Preparing Shared Knowledge
 
@@ -88,7 +88,7 @@ Since x2 cases might run on any flow in any process, it is also a good idea to p
 
 ## Going Multithreaded
 
-Now we can write our first x2clr application, using the events and cases prepared above.
+Now we can write our first x2net application, using the events and cases prepared above.
 
 ```csharp
 using System;

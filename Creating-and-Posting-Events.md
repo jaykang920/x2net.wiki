@@ -28,7 +28,7 @@ You can post up an event to the hub, with the `Post()` static method of the `Hub
 ```
 
 Once an event is posted to the hub, all the attached and running flows are notified with it.
-For convenience reason, x2clr also provides an event extension method to support the following usage:
+For convenience reason, x2net also provides an event extension method to support the following usage:
 
 ```csharp
     ...
@@ -39,4 +39,4 @@ For convenience reason, x2clr also provides an event extension method to support
     ...
 ```
 
-Since the `Hub` class is a singleton and posting events is thread-safe, you may interact with x2clr at any point of your application simply by posting events.
+Since the `Hub` class is a singleton and posting events is thread-safe, you may interact with x2net at any point of your application simply by posting events.

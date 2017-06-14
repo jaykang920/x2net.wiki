@@ -2,7 +2,7 @@
 
 ### Writing Event Handlers
 
-x2clr event handlers are internally .NET framework delegates. When you use an instance method as a event handler, the method does not have to be `public`. You neither have to type-cast the event argument of a handler, since it can be the same type as what you bind your handler with. The following example shows a custom case with an instance method handling `Foo` events.
+x2net event handlers are internally .NET framework delegates. When you use an instance method as a event handler, the method does not have to be `public`. You neither have to type-cast the event argument of a handler, since it can be the same type as what you bind your handler with. The following example shows a custom case with an instance method handling `Foo` events.
 
 ```xml
 <x2>
@@ -32,7 +32,7 @@ An event handler should not change the properties of the event passed in. When a
 
 ### Binding Event Handlers
 
-In x2clr, each flow manages its own map of event-hander bindings. In order to do something meaningful upon the events that is fed to a flow, you need to add some event-handler bindings within the execution context of the flow. Although x2clr encourages frequent handler binding/unbinding on precisely configured target events, you can still rely on the old traditional approach with global event handler switching on event types.
+In x2net, each flow manages its own map of event-hander bindings. In order to do something meaningful upon the events that is fed to a flow, you need to add some event-handler bindings within the execution context of the flow. Although x2net encourages frequent handler binding/unbinding on precisely configured target events, you can still rely on the old traditional approach with global event handler switching on event types.
 
 ```csharp
    Flow.Bind(new Event(), OnEvent);
@@ -95,7 +95,7 @@ In the first example, the handler `OnEvent` could receive all the events since t
 
 ### Precise Event Dispatching
 
-In x2clr, you may have a handler binding that would be called exactly when some event properties match desired values. In the example below, `OnFoo` handler is called on a `Foo` event whose `Bar` property value is exactly 1. The handler is not called on a `Foo` event if its `Bar` property value is not 1.
+In x2net, you may have a handler binding that would be called exactly when some event properties match desired values. In the example below, `OnFoo` handler is called on a `Foo` event whose `Bar` property value is exactly 1. The handler is not called on a `Foo` event if its `Bar` property value is not 1.
 
 ```xml
 <x2>

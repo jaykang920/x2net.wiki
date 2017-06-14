@@ -55,7 +55,7 @@ You can call the `CancelRepetition` method to cancel a periodic event.
 
 ### Heartbeat Event
 
-When `Hub.Startup()` is called, x2clr automatically reserves the periodic heartbeat event on the default time flow. You may override `protected void OnHeartbeat()` method of the `Flow` class to define what you want to do periodically. Or you can add a handler binding into your case to handle the heartbeat event as follows:
+When `Hub.Startup()` is called, x2net automatically reserves the periodic heartbeat event on the default time flow. You may override `protected void OnHeartbeat()` method of the `Flow` class to define what you want to do periodically. Or you can add a handler binding into your case to handle the heartbeat event as follows:
 
 ```csharp
 public class MyCase : Case

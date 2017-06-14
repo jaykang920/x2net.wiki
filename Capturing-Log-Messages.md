@@ -1,6 +1,6 @@
 ## Capturing Log Messages
 
-Communication links and other internal classes of x2clr can emit their own log messages. However, in order to eliminate unnecessary dependency and to utilize prevailing better logging modules (including your own), x2clr does not support out-of-box log file writing.
+Communication links and other internal classes of x2net can emit their own log messages. However, in order to eliminate unnecessary dependency and to utilize prevailing better logging modules (including your own), x2net does not support out-of-box log file writing.
 
 To capture internal log messages, you can simply register your own log message handler delegate.
 

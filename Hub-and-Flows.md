@@ -1,10 +1,10 @@
 ## Hub and Flows
 
-Hub and flows are the core constructs that form the outline of x2clr applications, where x2clr event processing begins when the flows attached to the hub start up, and ends when those flows shut down. 
+Hub and flows are the core constructs that form the outline of x2net applications, where x2net event processing begins when the flows attached to the hub start up, and ends when those flows shut down. 
 
 ### Hub
 
-Every x2clr process runs around a single hub. Since the `Hub` class is implemented as a singleton (accessable through the `.Instance` static property), you don't have to explicitly instantiate it. Regardless whether it is a dedicated application that fully relies on x2clr event processing or it is an existing application that lightly adopts x2clr, any x2clr program requires some common code that attaches flows to the hub, starts and stops them.
+Every x2net process runs around a single hub. Since the `Hub` class is implemented as a singleton (accessable through the `.Instance` static property), you don't have to explicitly instantiate it. Regardless whether it is a dedicated application that fully relies on x2net event processing or it is an existing application that lightly adopts x2net, any x2net program requires some common code that attaches flows to the hub, starts and stops them.
 
 The following code snippet shows how to create two flow instances, attach them to the hub, and start/stop them.
 
@@ -35,15 +35,15 @@ If there is no need to separate the startup and shutdown parts, you can just tak
 
 ### Flows
 
-Concrete flows of x2clr inherit from one of the two abstract classes, `EventBasedFlow` and `FrameBasedFlow`, according to whether they wait for an event or they run periodic updates and check for any event to process, respectively.
+Concrete flows of x2net inherit from one of the two abstract classes, `EventBasedFlow` and `FrameBasedFlow`, according to whether they wait for an event or they run periodic updates and check for any event to process, respectively.
 
 One subclass of `FrameBasedFlow` is the `TimeFlow` class, which generates time-deferred or periodic events. We will look into the `TimeFlow` class in detail somewhere else.
 
-x2clr provides the following three subtypes of `EventBasedFlow`, according to their threading models:
+x2net provides the following three subtypes of `EventBasedFlow`, according to their threading models:
 
 * `SingleThreadFlow` : Owns a single execution thread
 * `MultiThreadFlow` : Owns multiple execution threads
-* `ThreadlessFlow` : No own execution thread. Mainly used to embed x2clr into an application which demands that the logic processing must occur in its main thread (like a GUI program or a game client).
+* `ThreadlessFlow` : No own execution thread. Mainly used to embed x2net into an application which demands that the logic processing must occur in its main thread (like a GUI program or a game client).
 
 You may use these builtin flow classes directly, or you may write your own flows that inherit from them. But you would better restrict your flow subclassing to the cases that you need some behaviors that are not supported by existing flows. Simply adding application logic, it is a better idea to configure `Case` subclasses and add them to basic flows, than to extend existing flows.
 

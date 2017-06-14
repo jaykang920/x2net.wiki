@@ -1,8 +1,8 @@
 ## TCP Socket Client Server
 
-You can build up a simple TCP socket client/server application with x2clr builtin links. Since x2clr effectively separates the network transmission details from the application logic, you might see that it's somewhat different from the way you are accustomed to: calling a Send-like method within the application logic. In x2clr, there are some cases or flows, so-called links, that send/receive events to/from a network. The key point is that your application logic remains unchanged while your networking details change.
+You can build up a simple TCP socket client/server application with x2net builtin links. Since x2net effectively separates the network transmission details from the application logic, you might see that it's somewhat different from the way you are accustomed to: calling a Send-like method within the application logic. In x2net, there are some cases or flows, so-called links, that send/receive events to/from a network. The key point is that your application logic remains unchanged while your networking details change.
 
-Follows the x2clr builtin links that you can use to write a TCP socket client/server:
+Follows the x2net builtin links that you can use to write a TCP socket client/server:
 
 * TCP server cases
  * `AsyncTcpServer`: TCP socket server case based on SocketAsyncEventArgs pattern. Use this whenever possible.

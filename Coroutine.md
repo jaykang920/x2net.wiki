@@ -1,12 +1,12 @@
 ## Coroutine
 
-x2clr coroutines are implemented on top of .NET framework iterators, to support suspending and resuming execution within a single thread. x2clr coroutines let you work with more intuitive code, binding a couple of sequential tasks into one handler method.
+x2net coroutines are implemented on top of .NET framework iterators, to support suspending and resuming execution within a single thread. x2net coroutines let you work with more intuitive code, binding a couple of sequential tasks into one handler method.
 
 ### Constraints
 
-Just like .NET framework iterators which they are based on, x2clr coroutines do not form a general-purpose coroutine library. There are some constraints using x2clr coroutines.
+Just like .NET framework iterators which they are based on, x2net coroutines do not form a general-purpose coroutine library. There are some constraints using x2net coroutines.
 
-* They can be used within x2clr event handlers.
+* They can be used within x2net event handlers.
 * They can be used within a single thread. So you can use them with builtin `SingleThreadFlow` and `ThreadlessFlow` (providing that the host thread is single), but not with `MultiThreadFlow`.
 
 ### Time Delay
@@ -112,4 +112,4 @@ public class MyCase : Case
 }
 ```
 
-`WaitForSingleResponse` simply posts the request event when it starts to wait. Due to the nature of x2clr, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Result` property of the `Coroutine` object. 
+`WaitForSingleResponse` simply posts the request event when it starts to wait. Due to the nature of x2net, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Result` property of the `Coroutine` object. 
