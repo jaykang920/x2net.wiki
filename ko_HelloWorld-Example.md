@@ -93,7 +93,7 @@ x2 케이스들은 응용 프로그램 내의 어느 프로세스, 어느 플로
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld1
 {
@@ -149,7 +149,7 @@ class HelloWorld1
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld3Server
 {
@@ -192,7 +192,7 @@ class HelloWorld3Server
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld3Client
 {

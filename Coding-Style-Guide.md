@@ -139,7 +139,7 @@ Underscores('_') are not allowed at any purpose, except a couple of very restric
 
 ##### Built-in Event Properties
 
-A few built-in instance properties of `x2.Event` have underscore prefix, so that they do not conflict with custom auto-generated properties.
+A few built-in instance properties of `x2net.Event` have underscore prefix, so that they do not conflict with custom auto-generated properties.
 
 ```csharp
 public class Event : Cell

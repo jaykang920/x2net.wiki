@@ -16,7 +16,7 @@ x2net의 코루틴은 .NET 프레임워크의 반복자를 이용해 구현된, 
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {
@@ -43,7 +43,7 @@ public class MyCase : Case
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {
@@ -81,7 +81,7 @@ public class MyCase : Case
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {

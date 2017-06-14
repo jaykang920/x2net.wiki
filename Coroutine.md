@@ -16,7 +16,7 @@ First, we will look into the most simple one, `WaitForSeconds` that introduces a
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {
@@ -43,7 +43,7 @@ When you want to wait for a specific event within an event handler, you can use 
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {
@@ -81,7 +81,7 @@ Designing a distributed application, one of the most frequent tasks is sending a
 ```csharp
 using System.Collections;
 
-using x2;
+using x2net;
 
 public class MyCase : Case
 {

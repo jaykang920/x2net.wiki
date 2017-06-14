@@ -93,7 +93,7 @@ Now we can write our first x2net application, using the events and cases prepare
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld1
 {
@@ -149,7 +149,7 @@ More detailed discussion can be found in [[TCP Socket Client Server]].
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld3Server
 {
@@ -192,7 +192,7 @@ class HelloWorld3Server
 ```csharp
 using System;
 
-using x2;
+using x2net;
 
 class HelloWorld3Client
 {

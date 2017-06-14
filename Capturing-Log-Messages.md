@@ -7,15 +7,15 @@ To capture internal log messages, you can simply register your own log message h
 ```csharp
     public static int Main(string[] args)
     {
-        x2.Log.Handler = (level, message) => Console.WriteLine(message);
+        x2net.Log.Handler = (level, message) => Console.WriteLine(message);
 
         ...
     }
 ```
 
-As shown in the example below, you can specify the minimum level of log messages that are passed into the log handler, assigning the `x2.Config.LogLevel` property with one of the `x2.LogLevel` enum constants. By default, messages of `LogLevel.Info` or higher levels are emitted.
+As shown in the example below, you can specify the minimum level of log messages that are passed into the log handler, assigning the `x2net.Config.LogLevel` property with one of the `x2net.LogLevel` enum constants. By default, messages of `LogLevel.Info` or higher levels are emitted.
 
 ```csharp
-    x2.Config.LogLevel = x2.LogLevel.Debug;
-    x2.Log.Handler = ...
+    x2net.Config.LogLevel = x2net.LogLevel.Debug;
+    x2net.Log.Handler = ...
 ```
