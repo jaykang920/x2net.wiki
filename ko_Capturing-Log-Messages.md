@@ -7,15 +7,15 @@ x2net의 내부 로그 메시지들을 출력하기 위해서는, 단순히 다�
 ```csharp
     public static int Main(string[] args)
     {
-        x2net.Log.Handler = (level, message) => Console.WriteLine(message);
+        x2net.Trace.Handler = (level, message) => Console.WriteLine(message);
 
         ...
     }
 ```
 
-다음과 같이 `x2net.Config.LogLevel` 속성에 `x2net.LogLevel` 상수로 지정되는 로그 레벨을 설정해 로그 핸들러로 전달되는 로그 메시지의 수준을 지정할 수도 있습니다. 지정하지 않을 경우의 디폴트 설정은 `LogLevel.Info` 이상의 로그 레벨만 출력되는 것입니다.
+다음과 같이 `x2net.Config.TraceLevel` 속성에 `x2net.TraceLevel` 상수로 지정되는 로그 레벨을 설정해 로그 핸들러로 전달되는 로그 메시지의 수준을 지정할 수도 있습니다. 지정하지 않을 경우의 디폴트 설정은 `TraceLevel.Info` 이상의 로그 레벨만 출력되는 것입니다.
 
 ```csharp
-    x2net.Config.LogLevel = x2net.LogLevel.Debug;
-    x2net.Log.Handler = ...
+    x2net.Config.TraceLevel = x2net.TraceLevel.Debug;
+    x2net.Trace.Handler = ...
 ```
