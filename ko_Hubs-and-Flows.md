@@ -93,6 +93,7 @@ public class MyCase : Case
 1. `Flow` 클래스의 `protected void Setup()` 메소드
 2. `Case` 클래스의 `protected void Setup()` 메소드 
 3. `Flow` 클래스의 `protected void OnStart()` 메소드
+4. `Case` 클래스의 `protected void OnStart()` 메소드
 
 이 중 1, 2는 보통 주 스레드에서 실행되고, 3은 해당 플로우의 자체적인 실행 컨텍스트 내에서 실행됩니다. 일반적으로 `Flow`를 상속 받는 것보다 `Case`를 상속 받아 추가하는 것이 권장되므로, 아마도 여러분은 2번 항목을 가장 많이 사용하게 될 것입니다.
 
@@ -106,8 +107,9 @@ public class MyCase : Case
 
 위의 과정에서 여러붙이 응용 프로그램의 정리 작업을 위해 재정의할 수 있는 메소드는 다음 세 가지입니다.
 
-1. `Flow` 클래스의 `protected void OnStop()` 메소드
-2. `Case` 클래스의 `protected void Teardown()` 메소드
-1. `Flow` 클래스의 `protected void Teardown()` 메소드
+1. `Case` 클래스의 `protected void OnStop()` 메소드
+2. `Flow` 클래스의 `protected void OnStop()` 메소드
+3. `Case` 클래스의 `protected void Teardown()` 메소드
+4. `Flow` 클래스의 `protected void Teardown()` 메소드
 
 이 중 1은 해당 플로우의 자체적인 실행 컨텍스트 내에서 실행되고, 2와 3은 보통 주 스레드에서 실행됩니다. 일반적으로 `Flow`를 상속 받는 것보다 `Case`를 상속 받아 추가하는 것이 권장되므로, 아마도 여러분은 2번 항목을 가장 많이 사용하게 될 것입니다.
