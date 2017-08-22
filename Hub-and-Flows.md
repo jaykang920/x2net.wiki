@@ -93,6 +93,7 @@ In the above sequence, there are three methods you may override to initialize yo
 1. `protected void Setup()` of `Flow`
 2. `protected void Setup()` of `Case`
 3. `protected void OnStart()` of `Flow`
+4. `protected void OnStart()` of `Case`
 
 1 and 2 are called usually in the main thread, while 3 is called in the flow's own execution context. Since subclassing `Case` is preferred over subclassing `Flow`, you will mostly use 2.
 
@@ -106,9 +107,10 @@ When you call the `Hub.Shutdown()` method to terminate, the `Shutdown()` method 
 
 In the above sequence, there are three methods you may override to terminate your application logic:
 
-1. `protected void OnStop()` of `Flow`
-2. `protected void Teardown()` of `Case`
-3. `protected void Teardown()` of `Flow`
+1. `protected void OnStop()` of `Case`
+2. `protected void OnStop()` of `Flow`
+3. `protected void Teardown()` of `Case`
+4. `protected void Teardown()` of `Flow`
 
 1 is called in the flow's own execution context, while 2 and 3 are called usually in the main thread. Since subclassing `Case` is preferred over subclassing `Flow`, you will mostly use 2.
 
