@@ -56,6 +56,7 @@ public class ServerCase : AsyncTcpServer
 
     protected override void Setup()
     {
+        EventFactory.Register<EchoReq>();
         Bind(new EchoResp(), Send);
         Listen(6789);
     }
@@ -69,8 +70,6 @@ public class EchoServer
             .Attach(new SingleThreadFlow()
                 .Add(new EchoCase())
                 .Add(new ServerCase()));
-
-        EventFactory.Register<EchoReq>();
 
         using (new Hub.Flows().Startup())
         {
@@ -100,6 +99,7 @@ public class ClientCase : AsyncTcpClient
 
     protected override void Setup()
     {
+        EventFactory.Register<EchoResp>();
         Bind(new EchoReq(), Send);
         Bind(new EchoResp(), OnEchoResp);
         Connect("127.0.0.1", 6789);
@@ -118,8 +118,6 @@ public class EchoClient
         Hub.Instance
             .Attach(new SingleThreadFlow()
                 .Add(new ClientCase()));
-
-        EventFactory.Register<EchoResp>();
 
         using (new Hub.Flows().Startup())
         {
