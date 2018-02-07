@@ -39,7 +39,7 @@ timer.Tick += delegate (object sender, EventArgs e) {
 };
 ```
 
-##### Anonymous types
+##### Anonymous types/methods
 ```csharp
 void Method()
 {
@@ -49,7 +49,7 @@ void Method()
 }
 ```
 
-##### Object/collection initializers
+##### Object/collection/array initializers
 ```csharp
 void Method()
 {
