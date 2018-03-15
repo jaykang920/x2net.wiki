@@ -3,22 +3,18 @@
 ```csharp
 using System;
 
-class HelloWorld0
+class Hello0
 {
     public static void Main()
     {
         while (true)
         {
-            string message = Console.ReadLine();
-            if (message == "quit")
+            string input= Console.ReadLine();
+            if (input == "bye")
             {
                 break;
             }
-            else
-            {
-                var result = String.Format("Hello, {0}!", message);
-                Console.WriteLine(result);
-            }
+            Console.WriteLine("Hello, {0}!", input);
         }
     }
 }
@@ -33,19 +29,21 @@ class HelloWorld0
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <x2>
+  <definitions>
     <event name="HelloReq" id="1">
         <property name="Name" type="string"/>
     </event>
     <event name="HelloResp" id="2">
-        <property name="Result" type="string"/>
+        <property name="Message" type="string"/>
     </event>
+  </definitions>
 </x2>
 ```
 
 정의 파일이 위치한 디렉토리에서 다음과 같이 xpiler.exe를 실행해 같은 위치에 `HelloWorld.cs` 소스 파일을 생성합니다.
 
 ```
-path_to_xpiler/xpiler.exe .
+path_to_xpiler/x2net.xpiler.exe .
 ```
 
 생성된 소스 파일을 프로젝트로 가져오면, `HelloReq`와 `HelloResp` 두 개의 이벤트들을 C# 클래스 형식으로 사용할 수 있습니다.
@@ -63,7 +61,7 @@ public class HelloCase : Case
     {
         new HelloReq().Bind(req => {
             new HelloResp {
-                Result = String.Format("Hello, {0}!", req.Name)
+                Message = String.Format("Hello, {0}!", req.Name)
             }.InResponseOf(req).Post();
         });
     }
@@ -75,7 +73,7 @@ public class OutputCase : Case
 {
     protected override void Setup()
     {
-        new HelloResp().Bind(e => Console.WriteLine(e.Result));
+        new HelloResp().Bind(e => Console.WriteLine(e.Message));
     }
 }
 ```
@@ -95,7 +93,7 @@ using System;
 
 using x2net;
 
-class HelloWorld1
+class Hello1
 {
     public static void Main()
     {
@@ -108,15 +106,12 @@ class HelloWorld1
         {
             while (true)
             {
-                string message = Console.ReadLine();
-                if (message == "quit")
+                string input = Console.ReadLine();
+                if (input == "bye")
                 {
                     break;
                 }
-                else
-                {
-                    new HelloReq { Name = message }.Post();
-                }
+                new HelloReq { Name = message }.Post();
             }
         }
     }
@@ -151,7 +146,7 @@ using System;
 
 using x2net;
 
-class HelloWorld3Server
+class Hello2Server
 {
     class HelloServer : AsyncTcpServer
     {
@@ -176,8 +171,8 @@ class HelloWorld3Server
         {
             while (true)
             {
-                string message = Console.ReadLine();
-                if (message == "quit")
+                string input = Console.ReadLine();
+                if (input == "bye")
                 {
                     break;
                 }
@@ -194,7 +189,7 @@ using System;
 
 using x2net;
 
-class HelloWorld3Client
+class Hello2Client
 {
     class HelloClient : TcpClient
     {
@@ -219,15 +214,12 @@ class HelloWorld3Client
         {
             while (true)
             {
-                string message = Console.ReadLine();
-                if (message == "quit")
+                string input = Console.ReadLine();
+                if (input == "bye")
                 {
                     break;
                 }
-                else
-                {
-                    new HelloReq { Name = message }.Post();
-                }
+                new HelloReq { Name = input }.Post();
             }
         }
     }
