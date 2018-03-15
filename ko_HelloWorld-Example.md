@@ -111,7 +111,7 @@ class Hello1
                 {
                     break;
                 }
-                new HelloReq { Name = message }.Post();
+                new HelloReq { Name = input }.Post();
             }
         }
     }
