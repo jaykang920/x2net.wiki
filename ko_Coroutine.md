@@ -94,7 +94,7 @@ public class MyCase : Case
     {
         // 지금
 
-        yield return coroutine.WaitForSingleResponse(
+        yield return coroutine.WaitForResponse(
             new MyReq(),
             new MyResp());
 
