@@ -38,7 +38,7 @@ In the above example, the event handler `OnMyEvent` starts, waits for 10 seconds
 
 ### Waiting for Events
 
-When you want to wait for a specific event within an event handler, you can use `WaitForSingleEvent`. Without coroutines, you would have two separate event handlers for it.
+When you want to wait for a specific event within an event handler, you can use `WaitForEvent`. Without coroutines, you would have two separate event handlers for it.
 
 ```csharp
 using System.Collections;
@@ -56,7 +56,7 @@ public class MyCase : Case
     {
         // now
 
-        yield return coroutine.WaitForSingleEvent(new MyOtherEvent());
+        yield return coroutine.WaitForEvent(new MyOtherEvent());
 
         // On MyOtherEvent posted, or timeout occurred
         var result = coroutine.Result as MyOtherEvent;
@@ -76,7 +76,7 @@ Now when the control reaches the `yield` statement of the event handler `OnMyEve
 
 ### Posting Requests and Waiting for Responses
 
-Designing a distributed application, one of the most frequent tasks is sending a request and receiving a response to go on. For this purpose, you can use `WaitForSingleResponse` derived from `WaitForSingleEvent`.
+Designing a distributed application, one of the most frequent tasks is sending a request and receiving a response to go on. For this purpose, you can use `WaitForResponse` derived from `WaitForEvent`.
 
 ```csharp
 using System.Collections;
@@ -94,7 +94,7 @@ public class MyCase : Case
     {
         // now
 
-        yield return coroutine.WaitForSingleResponse(
+        yield return coroutine.WaitForResponse(
             new MyReq(),
             new MyResp());
 
@@ -112,4 +112,4 @@ public class MyCase : Case
 }
 ```
 
-`WaitForSingleResponse` simply posts the request event when it starts to wait. Due to the nature of x2net, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Result` property of the `Coroutine` object. 
+`WaitForResponse` simply posts the request event when it starts to wait. Due to the nature of x2net, this handler has no idea about where the posted request is actually handled. However, if the request is successfully handled and the response event is posted to the hub, the control returns to the next line of `yield` statement and you can access the resultant event through the `Result` property of the `Coroutine` object. 
