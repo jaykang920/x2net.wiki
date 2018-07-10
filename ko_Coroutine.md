@@ -38,7 +38,7 @@ public class MyCase : Case
 
 ### 이벤트 대기
 
-핸들러 실행 중에 특정 이벤트가 발생할 때까지 기다리고자 할 때는 `WaitForSingleEvent`를 사용할 수 있습니다. 아래 예제의 이벤트 핸들러는 코루틴을 사용하지 않았다면 두 개로 분리될 수 밖에 없었을 것입니다.
+핸들러 실행 중에 특정 이벤트가 발생할 때까지 기다리고자 할 때는 `WaitForEvent`를 사용할 수 있습니다. 아래 예제의 이벤트 핸들러는 코루틴을 사용하지 않았다면 두 개로 분리될 수 밖에 없었을 것입니다.
 
 ```csharp
 using System.Collections;
@@ -56,7 +56,7 @@ public class MyCase : Case
     {
         // 지금
 
-        yield return coroutine.WaitForSingleEvent(new MyOtherEvent());
+        yield return coroutine.WaitForEvent(new MyOtherEvent());
 
         // MyOtherEvent가 포스팅 된 후, 또는 타임아웃 시간이 경과했을 때
         var result = coroutine.Result as MyOtherEvent;
@@ -76,7 +76,7 @@ public class MyCase : Case
 
 ### 요청을 포스팅하고 응답 대기하기
 
-분산 처리 구조를 설계할 때 빈번히 필요로 하는 작업 중 하나는 요청을 보내고 그에 대한 응답을 받아 처리를 계속하는 것입니다. 이를 위해 위의 `WaitForSingleEvent`에서 파생된 `WaitForSingleResponse`를 사용할 수 있습니다.
+분산 처리 구조를 설계할 때 빈번히 필요로 하는 작업 중 하나는 요청을 보내고 그에 대한 응답을 받아 처리를 계속하는 것입니다. 이를 위해 위의 `WaitForEvent`에서 파생된 `WaitForResponse`를 사용할 수 있습니다.
 
 ```csharp
 using System.Collections;
@@ -112,4 +112,4 @@ public class MyCase : Case
 }
 ```
 
-`WaitForSingleResponse`는 응답 이벤트 대기에 들어가기에 앞서 단순히 요청 이벤트를 포스팅 하도록 되어 있습니다. 포스팅 된 요청이 같은 프로세스에서 처리될지 네트워크 건너편의 다른 프로세스에서 처리될지에 대해서는 이 핸들러는 알지 못합니다. 어디에서든 처리가 성공해 응답 이벤트가 이 응용 프로그램 허브에 포스팅 되면, 제어는 `yield` 문 다음으로 넘어오고 `Coroutine` 객체의 `Result` 속성을 통해 결과 이벤트에 접근할 수 있습니다.
+`WaitForResponse`는 응답 이벤트 대기에 들어가기에 앞서 단순히 요청 이벤트를 포스팅 하도록 되어 있습니다. 포스팅 된 요청이 같은 프로세스에서 처리될지 네트워크 건너편의 다른 프로세스에서 처리될지에 대해서는 이 핸들러는 알지 못합니다. 어디에서든 처리가 성공해 응답 이벤트가 이 응용 프로그램 허브에 포스팅 되면, 제어는 `yield` 문 다음으로 넘어오고 `Coroutine` 객체의 `Result` 속성을 통해 결과 이벤트에 접근할 수 있습니다.
